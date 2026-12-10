@@ -27,6 +27,12 @@ nb-configuration.xml
 secrets/
 credentials/
 secrets.properties
+*.credential.xml
+secretos.clixml
+proxy.properties
+jwt.properties
+credenciales-privadas.txt
+03_securevault_usuarios.sql
 
 # Archivos de registro
 *.log
