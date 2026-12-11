@@ -64,7 +64,9 @@ function Start-Java([string]$Classpath, [string]$Type, [string]$Name) {
         RedirectStandardOutput = (Join-Path $lab "$Name-out.log")
         RedirectStandardError = (Join-Path $lab "$Name-err.log")
     }
-    Start-Process @processOptions
+    $started = Start-Process @processOptions
+    $null = $started.Handle  # sin esto, ExitCode puede salir vacio en Windows PowerShell 5.1
+    $started
 }
 
 function Wait-Ready($Process, [string]$File, [string]$Pattern) {
