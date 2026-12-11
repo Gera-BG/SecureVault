@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<Tab closable="false" text="Llaves" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.securevault.securevault.cliente.controlador.FXMLLlavesController">
+   <content>
+      <VBox spacing="12.0">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Llaves criptográficas locales" />
+            <Label fx:id="archivo" />
+            <Label fx:id="local" />
+            <Label fx:id="remote" text="Sin consultar" />
+            <Label text="La llave privada se guarda cifrada en tu equipo, fuera del repositorio, y nunca se envía al servidor." wrapText="true" />
+            <HBox spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#generate" text="Generar llaves" />
+                  <Button mnemonicParsing="false" onAction="#register" text="Registrar llave pública en el servidor" />
+                  <Button mnemonicParsing="false" onAction="#check" text="Consultar estado en el servidor" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </content>
+</Tab>

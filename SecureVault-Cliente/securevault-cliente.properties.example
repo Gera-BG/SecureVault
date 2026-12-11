@@ -1,0 +1,9 @@
+# Copia este archivo como securevault-cliente.properties (junto a donde ejecutas el cliente)
+# o como ~/.securevault/cliente.properties. No contiene secretos.
+proxy.host=127.0.0.1
+proxy.port=5000
+# DER público del Proxy (proxy-public.der) y su huella Base64 (proxy-fingerprint.txt)
+proxy.public=C:/ruta/a/proxy-public.der
+proxy.fingerprint=PEGA_AQUI_LA_HUELLA_BASE64
+# Carpeta local para los archivos de llaves del usuario (fuera del repositorio)
+# keys.dir=C:/Users/TuUsuario/.securevault

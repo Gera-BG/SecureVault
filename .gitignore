@@ -49,3 +49,7 @@ logs/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Configuración local del cliente JavaFX (ruta y huella del Proxy)
+securevault-cliente.properties
+*.keys.properties

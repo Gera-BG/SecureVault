@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<Tab closable="false" text="Nueva orden" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.securevault.securevault.cliente.controlador.FXMLOperadorController">
+   <content>
+      <VBox spacing="10.0">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Registrar orden financiera" />
+            <GridPane hgap="10.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Monto" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="amount" promptText="Ej. 1500.50" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="Beneficiario" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <TextField fx:id="beneficiary" promptText="Beneficiario" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Descripción" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <TextArea fx:id="description" prefRowCount="4" promptText="Descripción" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Documentos (1 a 5)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <ListView fx:id="attachments" prefHeight="110.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#addFiles" text="Agregar documento…" />
+                        <Button mnemonicParsing="false" onAction="#quitar" text="Quitar seleccionado" />
+                     </children>
+                  </HBox>
+               </children>
+            </GridPane>
+            <HBox spacing="10.0">
+               <children>
+                  <Button defaultButton="true" mnemonicParsing="false" onAction="#submit" text="Firmar y enviar orden" />
+                  <Button fx:id="retry" managed="false" mnemonicParsing="false" onAction="#resend" text="Reintentar último envío" visible="false" />
+               </children>
+            </HBox>
+            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Estado de órdenes" />
+            <HBox spacing="8.0">
+               <children>
+                  <TextField fx:id="lookup" promptText="Identificador de orden" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#consultar" text="Consultar estado" />
+               </children>
+            </HBox>
+            <ListView fx:id="orders" prefHeight="120.0" />
+            <Button mnemonicParsing="false" onAction="#refreshAll" text="Actualizar estados de esta sesión" />
+         </children>
+      </VBox>
+   </content>
+</Tab>
